@@ -38,3 +38,38 @@ jobs:
         run: |
           forge test -vvv
         id: test
+nano test.yml
+name: Foundry Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Foundry using the official foundryup installer
+      - name: Install Foundry
+        run: |
+          curl -L https://foundry.paradigm.xyz | bash
+          echo "$HOME/.foundry/bin" >> $GITHUB_PATH
+
+      # 3. Run foundryup to get the latest forge, cast, anvil
+      - name: Install Foundry Dependencies
+        run: foundryup
+
+      # 4. Show versions for debugging (optional but helpful)
+      - name: Show Forge Version
+        run: forge --version
+
+      # 5. Build the project to check for compilation errors
+      - name: Build Project
+        run: forge build
+
+      # 6. Run the tests with verbose output
+      - name: Run Tests
+        run: forge test -vvv
